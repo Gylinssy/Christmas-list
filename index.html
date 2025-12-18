@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>圣诞愿望卡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="bgm" src="jingle-bells-444574.mp3" preload="auto" autoplay loop></audio>
+  <canvas id="snow-canvas"></canvas>
+  <div class="scene">
+    <div class="glow"></div>
+    <img src="images/snow1.png" alt="雪地" class="snow">
+    <div class="tree-wrap">
+      <img src="images/tree.png" alt="圣诞树" class="tree-img" data-placeholder="tree">
+
+      <!-- 装饰 dec1 -->
+      <div class="dec dec1 dec1-a">
+        <img src="images/dec1.png" alt="装饰 1">
+      </div>
+      <div class="dec dec1 dec1-b">
+        <img src="images/dec1.png" alt="装饰 1">
+      </div>
+
+      <!-- 装饰 dec2 -->
+      <div class="dec dec2 dec2-a">
+        <img src="images/dec2.png" alt="装饰 2">
+      </div>
+      <div class="dec dec2 dec2-b">
+        <img src="images/dec2.png" alt="装饰 2">
+      </div>
+
+      <!-- 装饰 dec3 (可翻页) -->
+      <div class="gift dec3 dec3-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/dec3.png" alt="装饰 3" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>写下一个小心愿。</p>
+          </div>
+        </div>
+      </div>
+      <div class="gift dec3 dec3-b back-scale-130">
+        <div class="card">
+          <div class="front">
+            <img src="images/dec3.png" alt="装饰 3" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-fit">
+            <p>Merry Christmas！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 装饰 dec4 -->
+      <div class="dec dec4">
+        <img src="images/dec4.png" alt="装饰 4">
+      </div>
+<!-- 
+      翻动戒指 ring1
+      <div class="gift ring ring1-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/ring.png" alt="戒指 1" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>📷 请把照片放到 images/album/ring1-a.jpg<br><br>一些想说的话写在这里。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gift ring ring1-b">
+        <div class="card">
+          <div class="front">
+            <img src="images/ring.png" alt="戒指 1" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>📷 请把照片放到 images/album/ring1-b.jpg<br><br>一些想说的话写在这里。</p>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- 翻动戒指 ring2 -->
+      <div class="gift ring ring2-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/ring2.png" alt="戒指 2" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/ring2-a.jpg" alt="戒指 2A 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <div class="gift ring ring2-b">
+        <div class="card">
+          <div class="front">
+            <img src="images/ring2.png" alt="戒指 2" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/ring2-b.jpg" alt="戒指 2B 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- hide gif：初始裁剪，点击放大且显示完整，再翻面出现文字 -->
+      <div class="gift hide-card">
+        <div class="card">
+          <div class="front">
+            <img src="images/hide.png" alt="hide gif" data-placeholder="gift">
+          </div>
+          <div class="back media-back hide-back">
+            <p>你发现了一份圣诞老人收到的许愿信！</p>
+            <p>今年想要一只小自嘲熊的13cm挂件！大概日版或者韩版，价格我估计在40-70r！</p>
+            <p>因为看到了很多很可爱的小自嘲熊衣服，看上去好可爱。</p>
+            <p>谢谢神秘的愿望实现者！</p>
+            <img src="images/album/hide.jpg" alt="hide 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- 翻动装饰 dec5 -->
+      <!-- <div class="gift dec5 dec5-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/dec5.png" alt="装饰 5" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>📝 把文字或照片放到 images/album/dec5-a.jpg<br><br>留一段节日祝福。</p>
+          </div>
+        </div>
+      </div> -->
+
+      <div class="gift dec5 dec5-b no-flip">
+        <div class="card">
+          <div class="front">
+            <img src="images/dec5.png" alt="装饰 5" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/dec5-a.jpg" alt="装饰 5 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- 翻动礼物 gift1 -->
+      <div class="gift gift1-extra gift1-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/gift1.png" alt="礼物 1A" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/gift1-a.jpg" alt="礼物 1A 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <div class="gift gift1-extra gift1-b">
+        <div class="card">
+          <div class="front">
+            <img src="images/gift1.png" alt="礼物 1B" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/gift1-b.jpg" alt="礼物 1B 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- 翻动饰球 ball1 -->
+      <div class="gift ball ball1-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/ball1.png" alt="饰球 1A" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>  
+                  圣诞老人收到的许愿，就藏在这个小树上哦~
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="gift ball ball1-b no-flip">
+        <div class="card">
+          <div class="front">
+            <img src="images/ball1.png" alt="饰球 1B" data-placeholder="gift">
+          </div>
+          <div class="back">
+            <p>📷 放图片到 images/album/ball1-b.jpg<br><br>记录一个喜悦瞬间。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 翻动饰球 ball2 -->
+      <div class="gift ball ball2-a">
+        <div class="card">
+          <div class="front">
+            <img src="images/ball2.png" alt="饰球 2A" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/ball2-a.jpg" alt="饰球 2A 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+      <div class="gift ball ball2-b">
+        <div class="card">
+          <div class="front">
+            <img src="images/ball2.png" alt="饰球 2B" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-only">
+            <img src="images/album/dec3-b.jpg" alt="饰球 2B 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- 礼物 4 -->
+      <div class="gift gift-4">
+        <div class="card">
+          <div class="front">
+            <img src="images/gift4.png" alt="礼物 4" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-fit">
+            <img src="images/album/gifttop.jpg" alt="礼物 4 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+
+      <!-- 底座礼物 1 -->
+      <div class="gift gift-under gift-under-1 back-scale-120">
+        <div class="card">
+          <div class="front">
+            <img src="images/giftunder1.png" alt="底座礼物 1" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-fit">
+            <img class="back-img-undergift1" src="images/album/undergift1.jpg" alt="底座礼物 1 翻面" data-placeholder="gift">
+            <p>（喜欢小林）（啃啃啃）</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底座礼物 2 -->
+      <div class="gift gift-under gift-under-2">
+        <div class="card">
+          <div class="front">
+            <img src="images/giftunder2.png" alt="底座礼物 2" data-placeholder="gift">
+          </div>
+          <div class="back media-back media-fit">
+            <img class="back-img-undergift2" src="images/album/undergift2.jpg" alt="底座礼物 2 翻面" data-placeholder="gift">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
